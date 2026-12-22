@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">
+  <!-- Source SVG de l'arbre. La version Android est app/src/main/res/drawable/ic_tree.xml -->
+  <path d="M90,240 L95,140 L106,140 L112,240 Z" fill="#A0614A"/>
+  <path d="M100,178 L70,142" stroke="#A0614A" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M103,165 L134,130" stroke="#A0614A" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="140" cy="95" r="42" fill="#5E9B22"/>
+  <circle cx="58" cy="100" r="42" fill="#7AB33A"/>
+  <circle cx="100" cy="110" r="40" fill="#6BA82D"/>
+  <circle cx="100" cy="62" r="56" fill="#8DC63F"/>
+  <circle cx="86" cy="48" r="24" fill="#A5D65A"/>
+  <path d="M74,240 L80,224 L86,240 Z" fill="#4E7D1A"/>
+  <path d="M116,240 L123,222 L130,240 Z" fill="#4E7D1A"/>
+  <path d="M60,240 L64,230 L69,240 Z" fill="#6BA125"/>
+</svg>

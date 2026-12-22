@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Bloomit" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bloomit_background</item>
+        <item name="android:colorAccent">@color/bloomit_green</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Android 12 and higher: system splash screen with the Bloomit logo -->
+    <style name="Theme.Bloomit.Starting" parent="Theme.Bloomit">
+        <item name="android:windowSplashScreenBackground">@color/bloomit_splash</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+</resources>
