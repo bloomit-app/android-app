@@ -54,12 +54,14 @@ class StepCounter(context: Context, private val repository: BloomItRepository) {
         val stepSensor = sensor ?: return false
         val manager = sensorManager ?: return false
         if (!hasPermission()) return false
-        val value = withTimeoutOrNull(timeoutMs) {
-            suspendCancellableCoroutine { continuation ->
+        val value: Float = withTimeoutOrNull(timeoutMs) {
+            suspendCancellableCoroutine<Float> { continuation ->
                 val listener = object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         manager.unregisterListener(this)
-                        if (continuation.isActive) continuation.resume(event.values[0])
+                        if (continuation.isActive) {
+                            continuation.resumeWith(Result.success(event.values[0]))
+                        }
                     }
 
                     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
