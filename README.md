@@ -67,19 +67,23 @@ Le compte est facultatif. Un compte gratuit garde le profil et les réglages ; l
 
 ## Configuration
 
-À mettre dans `~/.gradle/gradle.properties` (ou `gradle.properties` du projet, sans committer de vraies valeurs) :
+Par défaut, les builds **debug et release utilisent l'API de production** : `https://api.bloomit.escapin.dev/api/v1`.
+
+À mettre dans `local.properties` (jamais commité) ou `~/.gradle/gradle.properties` :
 
 ```
 bloomit.googleWebClientId=000000000000-xxxxxxxx.apps.googleusercontent.com
-bloomit.debugApiUrl=http://10.0.2.2:8080/api/v1
-bloomit.releaseApiUrl=https://api.bloomit.app/api/v1
+# Facultatif : faire pointer le build debug vers une API lancée sur l'ordinateur
+# bloomit.debugApiUrl=http://10.0.2.2:8080/api/v1
+# Facultatif : autre adresse de production
+# bloomit.releaseApiUrl=https://api.bloomit.escapin.dev/api/v1
 ```
 
 - `bloomit.googleWebClientId` : ID du client OAuth **Application Web** du projet Google Cloud (le même que `GOOGLE_WEB_CLIENT_ID` du serveur). Sans lui, le bouton Google affiche un message et l'e-mail reste disponible.
-- `bloomit.debugApiUrl` : adresse de l'API en debug. `10.0.2.2` est l'ordinateur vu depuis l'émulateur. Sur un vrai téléphone, utiliser l'IP de l'ordinateur sur le réseau local et l'ajouter dans `app/src/debug/res/xml/network_security_config.xml`.
-- `bloomit.releaseApiUrl` : adresse HTTPS de l'API en production.
+- `bloomit.debugApiUrl` : seulement pour tester une API locale. `10.0.2.2` est l'ordinateur vu depuis l'émulateur. Sur un vrai téléphone, utiliser l'IP de l'ordinateur et l'ajouter dans `app/src/debug/res/xml/network_security_config.xml`.
+- `bloomit.releaseApiUrl` : adresse HTTPS de l'API de production.
 
-Les étapes côté Google Cloud, Play Console (abonnement `bloomit_premium` avec les forfaits `monthly` et `yearly`) et Health Connect sont décrites dans le README du serveur, section "Configuration chez des tiers". Pour Google, il faut aussi un client OAuth **Android** avec le package `com.bloomit.android` et l'empreinte SHA-1 de la clé de signature (`./gradlew signingReport`).
+Les étapes côté Google Cloud, Play Console (abonnement `bloomit_premium` avec les forfaits `monthly` et `yearly`) et Health Connect sont décrites dans le guide PDF et dans le README du serveur. Pour Google, il faut aussi un client OAuth **Android** avec le package `com.bloomit.android` et l'empreinte SHA-1 de la clé de signature (`./gradlew signingReport`).
 
 Version minimale : Android 8 (API 26), pour Health Connect et `java.time`.
 

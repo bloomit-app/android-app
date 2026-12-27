@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Bloomit" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Window theme, Compose draws the rest (ui/theme) -->
+    <style name="Theme.Bloomit" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bloomit_background</item>
+        <item name="android:colorAccent">@color/bloomit_green</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Before Android 12: the logo on the splash background while the app starts -->
+    <style name="Theme.Bloomit.Starting" parent="Theme.Bloomit">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
 </resources>
